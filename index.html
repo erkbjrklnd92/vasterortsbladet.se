@@ -1,1 +1,65 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Västerortsbladet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title"><a href="index.html">Västerortsbladet</a></h1>
+      <nav class="site-nav" aria-label="Huvudmeny">
+        <a href="index.html" aria-current="page">Start</a>
+        <a href="arkiv.html">Arkiv</a>
+        <a href="om.html">Om</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="container">
+    <article class="post">
+      <div class="post-meta">
+        <time datetime="2026-12-19">19 december 2026</time>
+        <ul class="post-tags" aria-label="Taggar">
+          <li>Lokalt</li>
+          <li>Notiser</li>
+        </ul>
+      </div>
+      <h2 class="post-title"><a href="#">Välkommen till Västerortsbladet</a></h2>
+      <p>
+        Det här är det första inlägget på Västerortsbladet. Strukturen är byggd för
+        att vara lätt att läsa och enkel att bygga vidare på när bloggen växer med
+        fler sidor och arkiv.
+      </p>
+      <p>
+        För att lägga till ett nytt inlägg kopierar du bara ett <code>&lt;article class="post"&gt;</code>-block
+        och placerar det högst upp i <code>&lt;main&gt;</code>.
+      </p>
+    </article>
+
+    <article class="post">
+      <div class="post-meta">
+        <time datetime="2026-12-12">12 december 2026</time>
+        <ul class="post-tags" aria-label="Taggar">
+          <li>Teknik</li>
+          <li>Webb</li>
+        </ul>
+      </div>
+      <h2 class="post-title"><a href="#">Varför separat CSS-fil är värt det</a></h2>
+      <p>
+        Genom att hålla designen i <code>styles.css</code> kan du lägga till nya
+        sidor som <code>om.html</code> eller enskilda artikelsidor utan att behöva
+        upprepa stilregler i varje dokument.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Västerortsbladet</p>
+    </div>
+  </footer>
+</body>
+</html>
