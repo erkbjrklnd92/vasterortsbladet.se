@@ -1,0 +1,27 @@
+backend:
+  name: github
+  repo: erkbjrklnd92/vasterortsbladet.se
+  branch: main
+  # Ersätt denna URL i Steg 3 när din Cloudflare Worker är skapad:
+  base_url: https://decap-oauth.DITT-NAMN.workers.dev
+
+media_folder: "images"
+public_folder: "/vasterortsbladet.se/images"
+
+collections:
+  - name: "inlagg"
+    label: "Blogginlägg"
+    files:
+      - label: "Alla inlägg"
+        name: "posts"
+        file: "data/posts.json"
+        fields:
+          - label: "Inlägg"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.date}} – {{fields.title}}"
+            fields:
+              - { label: "Rubrik", name: "title", widget: "string" }
+              - { label: "Datum", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"] }
+              - { label: "Text", name: "body", widget: "text" }
