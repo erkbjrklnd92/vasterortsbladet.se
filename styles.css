@@ -94,11 +94,20 @@ code {
   padding-bottom: 2rem;
   margin-bottom: 2rem;
   border-bottom: 1px solid var(--border);
+  scroll-margin-top: 1.5rem;
 }
 
 .post:last-child {
   border-bottom: none;
   margin-bottom: 0;
+}
+
+.post:target {
+  background-color: var(--surface);
+  padding: 1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  border: 1px solid var(--text);
 }
 
 .post-meta {
@@ -142,6 +151,130 @@ code {
 
 .post p:last-child {
   margin-bottom: 0;
+}
+
+/* Arkiv och undersidor */
+.page-title {
+  margin: 0 0 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.archive-year h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.archive-list li:last-child {
+  border-bottom: none;
+}
+
+.archive-list time {
+  flex: 0 0 4.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Admin och formulär */
+.admin-box {
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  background-color: var(--bg);
+}
+
+.editor-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.admin-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.admin-form textarea#html-output {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  background-color: var(--surface);
+  margin: 0.5rem 0;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--text);
+  background-color: var(--text);
+  color: var(--bg);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.muted-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.error-msg {
+  font-size: 0.85rem;
+  margin: 0;
+  text-decoration: underline;
 }
 
 /* Sidfot */
