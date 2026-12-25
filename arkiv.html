@@ -31,7 +31,17 @@
     </div>
   </footer>
 
-  <script>
+    <script>
+    function makeSlug(post) {
+      const text = `${post.date || ""}-${post.title || ""}`
+        .toLowerCase()
+        .replace(/å|ä/g, "a")
+        .replace(/ö/g, "o")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return `post-${text || "inlagg"}`;
+    }
+
     fetch("data/posts.json")
       .then((res) => res.json())
       .then((data) => {
@@ -67,6 +77,7 @@
           .forEach((year) => {
             html += `<div class="archive-year"><h3>${esc(year)}</h3><ul class="archive-list">`;
             byYear[year].forEach((post) => {
+              const slug = makeSlug(post);
               const formattedDate = post.date
                 ? new Date(post.date + "T12:00:00").toLocaleDateString("sv-SE", {
                     day: "numeric",
@@ -76,7 +87,7 @@
               html += `
                 <li>
                   <time datetime="${esc(post.date || "")}">${esc(formattedDate)}</time>
-                  <a href="index.html">${esc(post.title || "Utan rubrik")}</a>
+                  <a href="index.html#${esc(slug)}">${esc(post.title || "Utan rubrik")}</a>
                 </li>
               `;
             });
