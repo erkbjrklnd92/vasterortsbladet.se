@@ -2,8 +2,7 @@ backend:
   name: github
   repo: erkbjrklnd92/vasterortsbladet.se
   branch: main
-  # Ersätt denna URL i Steg 3 när din Cloudflare Worker är skapad:
-  base_url: https://decap-oauth.DITT-NAMN.workers.dev
+  base_url: https://vasterortsbladet-oauth.erik-simon-bjorklund.workers.dev
 
 media_folder: "images"
 public_folder: "/vasterortsbladet.se/images"
