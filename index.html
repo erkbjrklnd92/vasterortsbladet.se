@@ -18,42 +18,8 @@
     </div>
   </header>
 
-  <main class="container">
-    <article class="post">
-      <div class="post-meta">
-        <time datetime="2026-12-19">19 december 2026</time>
-        <ul class="post-tags" aria-label="Taggar">
-          <li>Lokalt</li>
-          <li>Notiser</li>
-        </ul>
-      </div>
-      <h2 class="post-title"><a href="#">Välkommen till Västerortsbladet</a></h2>
-      <p>
-        Det här är det första inlägget på Västerortsbladet. Strukturen är byggd för
-        att vara lätt att läsa och enkel att bygga vidare på när bloggen växer med
-        fler sidor och arkiv.
-      </p>
-      <p>
-        För att lägga till ett nytt inlägg kopierar du bara ett <code>&lt;article class="post"&gt;</code>-block
-        och placerar det högst upp i <code>&lt;main&gt;</code>.
-      </p>
-    </article>
-
-    <article class="post">
-      <div class="post-meta">
-        <time datetime="2026-12-12">12 december 2026</time>
-        <ul class="post-tags" aria-label="Taggar">
-          <li>Teknik</li>
-          <li>Webb</li>
-        </ul>
-      </div>
-      <h2 class="post-title"><a href="#">Varför separat CSS-fil är värt det</a></h2>
-      <p>
-        Genom att hålla designen i <code>styles.css</code> kan du lägga till nya
-        sidor som <code>om.html</code> eller enskilda artikelsidor utan att behöva
-        upprepa stilregler i varje dokument.
-      </p>
-    </article>
+  <main class="container" id="posts-container">
+    <p>Laddar inlägg...</p>
   </main>
 
   <footer class="site-footer">
@@ -61,5 +27,81 @@
       <p>&copy; 2026 Västerortsbladet</p>
     </div>
   </footer>
+
+  <script>
+    function makeSlug(post) {
+      const text = `${post.date || ""}-${post.title || ""}`
+        .toLowerCase()
+        .replace(/å|ä/g, "a")
+        .replace(/ö/g, "o")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return `post-${text || "inlagg"}`;
+    }
+
+    fetch("data/posts.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const container = document.getElementById("posts-container");
+        container.innerHTML = "";
+
+        const esc = (str) => {
+          const d = document.createElement("div");
+          d.textContent = str;
+          return d.innerHTML;
+        };
+
+        const items = (data.items || []).slice();
+        items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+        if (!items.length) {
+          container.innerHTML = "<p>Inga inlägg ännu.</p>";
+          return;
+        }
+
+        items.forEach((post) => {
+          const slug = makeSlug(post);
+          const formattedDate = post.date
+            ? new Date(post.date + "T12:00:00").toLocaleDateString("sv-SE", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              })
+            : "";
+
+          const article = document.createElement("article");
+          article.className = "post";
+          article.id = slug;
+          article.innerHTML = `
+            <div class="post-meta">
+              <time datetime="${esc(post.date || "")}">${esc(formattedDate)}</time>
+              <ul class="post-tags" aria-label="Taggar">
+                ${(post.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}
+              </ul>
+            </div>
+            <h2 class="post-title"><a href="#${esc(slug)}">${esc(post.title || "Utan rubrik")}</a></h2>
+            ${(post.body || "")
+              .split(/\n\s*\n/)
+              .map((p) => p.trim())
+              .filter(Boolean)
+              .map((p) => `<p>${esc(p)}</p>`)
+              .join("")}
+          `;
+          container.appendChild(article);
+        });
+
+        // Scrolla till rätt inlägg om URL:en innehåller en #anchor
+        if (window.location.hash) {
+          const target = document.getElementById(window.location.hash.slice(1));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      })
+      .catch(() => {
+        document.getElementById("posts-container").innerHTML =
+          "<p>Kunde inte ladda inlägg just nu.</p>";
+      });
+  </script>
 </body>
 </html>
