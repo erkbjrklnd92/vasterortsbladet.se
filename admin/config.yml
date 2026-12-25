@@ -24,3 +24,13 @@ collections:
               - { label: "Datum", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"] }
               - { label: "Text", name: "body", widget: "text" }
+
+  - name: "om"
+    label: "Om-sidan"
+    files:
+      - label: "Om Västerortsbladet"
+        name: "about"
+        file: "data/about.json"
+        fields:
+          - { label: "Rubrik", name: "title", widget: "string" }
+          - { label: "Text", name: "body", widget: "text" }
