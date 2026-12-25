@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "tags": [
+        "Test"
+      ],
+      "title": "Test / DECAP CMS",
+      "date": "2026-12-26",
+      "body": "Det här är det första testinlägget som publiceras direkt via Decap CMS till Västerortsbladet.\n\nSyftet med inlägget är att bekräfta att hela kedjan fungerar som den ska: från inloggning via GitHub och Cloudflare Worker till att innehållet sparas i data/posts.json och visas korrekt på både startsidan och i arkivet.\n\nFler lokala notiser, reflektioner och teknikspaningar kommer snart.\n"
+    }
+  ]
+}
