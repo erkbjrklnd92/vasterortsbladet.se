@@ -19,19 +19,9 @@
   </header>
 
   <main class="container">
-    <section class="archive-year">
+    <section id="archive-container">
       <h2 class="page-title">Arkiv</h2>
-      <h3>2026</h3>
-      <ul class="archive-list">
-        <li>
-          <time datetime="2026-12-19">19 dec</time>
-          <a href="index.html">Välkommen till Västerortsbladet</a>
-        </li>
-        <li>
-          <time datetime="2026-12-12">12 dec</time>
-          <a href="index.html">Varför separat CSS-fil är värt det</a>
-        </li>
-      </ul>
+      <p>Laddar arkiv...</p>
     </section>
   </main>
 
@@ -40,5 +30,65 @@
       <p>&copy; 2026 Västerortsbladet</p>
     </div>
   </footer>
+
+  <script>
+    fetch("data/posts.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const container = document.getElementById("archive-container");
+        const items = (data.items || []).slice();
+
+        if (!items.length) {
+          container.innerHTML = '<h2 class="page-title">Arkiv</h2><p>Inga inlägg ännu.</p>';
+          return;
+        }
+
+        // Sortera nyast först
+        items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+        // Gruppera per årtal
+        const byYear = {};
+        items.forEach((post) => {
+          const year = (post.date || "").slice(0, 4) || "Övrigt";
+          if (!byYear[year]) byYear[year] = [];
+          byYear[year].push(post);
+        });
+
+        const esc = (str) => {
+          const d = document.createElement("div");
+          d.textContent = str;
+          return d.innerHTML;
+        };
+
+        let html = '<h2 class="page-title">Arkiv</h2>';
+
+        Object.keys(byYear)
+          .sort((a, b) => b.localeCompare(a))
+          .forEach((year) => {
+            html += `<div class="archive-year"><h3>${esc(year)}</h3><ul class="archive-list">`;
+            byYear[year].forEach((post) => {
+              const formattedDate = post.date
+                ? new Date(post.date + "T12:00:00").toLocaleDateString("sv-SE", {
+                    day: "numeric",
+                    month: "short"
+                  })
+                : "";
+              html += `
+                <li>
+                  <time datetime="${esc(post.date || "")}">${esc(formattedDate)}</time>
+                  <a href="index.html">${esc(post.title || "Utan rubrik")}</a>
+                </li>
+              `;
+            });
+            html += "</ul></div>";
+          });
+
+        container.innerHTML = html;
+      })
+      .catch(() => {
+        document.getElementById("archive-container").innerHTML =
+          '<h2 class="page-title">Arkiv</h2><p>Kunde inte ladda arkivet just nu.</p>';
+      });
+  </script>
 </body>
 </html>
