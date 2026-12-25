@@ -19,16 +19,9 @@
   </header>
 
   <main class="container">
-    <article class="post">
+    <article class="post" id="about-container">
       <h2 class="page-title">Om Västerortsbladet</h2>
-      <p>
-        Västerortsbladet är en enkel, fristående blogg för lokala notiser,
-        reflektioner och teknik.
-      </p>
-      <p>
-        Sidan är byggd med ren HTML och CSS utan ramverk eller tunga skript –
-        snabb att ladda och lätt att hålla vid liv.
-      </p>
+      <p>Laddar innehåll...</p>
     </article>
   </main>
 
@@ -37,5 +30,39 @@
       <p>&copy; 2026 Västerortsbladet</p>
     </div>
   </footer>
+
+  <script>
+    fetch("data/about.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const container = document.getElementById("about-container");
+        const esc = (str) => {
+          const d = document.createElement("div");
+          d.textContent = str;
+          return d.innerHTML;
+        };
+
+        const title = esc(data.title || "Om Västerortsbladet");
+        document.title = `${title} – Västerortsbladet`;
+
+        const paragraphs = (data.body || "")
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean)
+          .map((p) => `<p>${esc(p)}</p>`)
+          .join("");
+
+        container.innerHTML = `
+          <h2 class="page-title">${title}</h2>
+          ${paragraphs || "<p>Inget innehåll ännu.</p>"}
+        `;
+      })
+      .catch(() => {
+        document.getElementById("about-container").innerHTML = `
+          <h2 class="page-title">Om Västerortsbladet</h2>
+          <p>Kunde inte ladda innehållet just nu.</p>
+        `;
+      });
+  </script>
 </body>
 </html>
