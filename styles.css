@@ -83,9 +83,13 @@ code {
   text-decoration: none;
 }
 
-.site-logo {
+.site-header .site-logo,
+img.site-logo {
+  display: block;
   width: 36px;
   height: 36px;
+  max-width: 36px;
+  max-height: 36px;
   object-fit: cover;
   border-radius: 50%;
   flex-shrink: 0;
