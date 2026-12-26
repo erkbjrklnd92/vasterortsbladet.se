@@ -23,7 +23,11 @@ collections:
               - { label: "Rubrik", name: "title", widget: "string" }
               - { label: "Datum", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"] }
-              - { label: "Text", name: "body", widget: "text" }
+              - label: "Text"
+                name: "body"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "quote", "code", "bulleted-list", "numbered-list"]
+                editor_components: []
 
   - name: "om"
     label: "Om-sidan"
@@ -33,4 +37,8 @@ collections:
         file: "data/about.json"
         fields:
           - { label: "Rubrik", name: "title", widget: "string" }
-          - { label: "Text", name: "body", widget: "text" }
+          - label: "Text"
+            name: "body"
+            widget: "markdown"
+            buttons: ["bold", "italic", "link", "quote", "code", "bulleted-list", "numbered-list"]
+            editor_components: []
