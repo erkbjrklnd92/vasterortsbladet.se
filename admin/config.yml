@@ -1,3 +1,8 @@
+locale: "sv"
+site_url: https://erkbjrklnd92.github.io/vasterortsbladet.se/
+display_url: https://erkbjrklnd92.github.io/vasterortsbladet.se/
+logo_url: https://erkbjrklnd92.github.io/vasterortsbladet.se/images/vblogo.png
+
 backend:
   name: github
   repo: erkbjrklnd92/vasterortsbladet.se
@@ -10,19 +15,25 @@ public_folder: "/vasterortsbladet.se/images"
 collections:
   - name: "inlagg"
     label: "Blogginlägg"
+    description: "Lägg till, redigera eller ta bort inlägg på startsidan och i arkivet."
+    editor:
+      preview: false
     files:
-      - label: "Alla inlägg"
+      - label: "Alla inlägg (klicka för att skriva nytt)"
         name: "posts"
         file: "data/posts.json"
         fields:
           - label: "Inlägg"
+            label_singular: "inlägg"
             name: "items"
             widget: "list"
+            collapsed: true
+            add_to_top: true
             summary: "{{fields.date}} – {{fields.title}}"
             fields:
-              - { label: "Rubrik", name: "title", widget: "string" }
+              - { label: "Rubrik", name: "title", widget: "string", hint: "Visas som huvudrubrik och i arkivet." }
               - { label: "Datum", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-              - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"] }
+              - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"], hint: "T.ex. Lokalt, Teknik, Reflektion" }
               - label: "Text"
                 name: "body"
                 widget: "markdown"
@@ -31,6 +42,9 @@ collections:
 
   - name: "om"
     label: "Om-sidan"
+    description: "Redigera texten som visas under Om i menyn."
+    editor:
+      preview: false
     files:
       - label: "Om Västerortsbladet"
         name: "about"
