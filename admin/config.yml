@@ -1,4 +1,5 @@
 locale: "sv"
+publish_mode: editorial_workflow
 site_url: https://erkbjrklnd92.github.io/vasterortsbladet.se/
 display_url: https://erkbjrklnd92.github.io/vasterortsbladet.se/
 logo_url: https://erkbjrklnd92.github.io/vasterortsbladet.se/images/vblogo.png
@@ -15,30 +16,26 @@ public_folder: "/vasterortsbladet.se/images"
 collections:
   - name: "inlagg"
     label: "Blogginlägg"
-    description: "Lägg till, redigera eller ta bort inlägg på startsidan och i arkivet."
+    label_singular: "inlägg"
+    description: "Skapa nya inlägg eller välj ett befintligt inlägg att redigera."
+    folder: "data/posts"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: ["date", "title"]
     editor:
       preview: false
-    files:
-      - label: "Alla inlägg (klicka för att skriva nytt)"
-        name: "posts"
-        file: "data/posts.json"
-        fields:
-          - label: "Inlägg"
-            label_singular: "inlägg"
-            name: "items"
-            widget: "list"
-            collapsed: true
-            add_to_top: true
-            summary: "{{fields.date}} – {{fields.title}}"
-            fields:
-              - { label: "Rubrik", name: "title", widget: "string", hint: "Visas som huvudrubrik och i arkivet." }
-              - { label: "Datum", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-              - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"], hint: "T.ex. Lokalt, Teknik, Reflektion" }
-              - label: "Text"
-                name: "body"
-                widget: "markdown"
-                buttons: ["bold", "italic", "link", "quote", "code", "bulleted-list", "numbered-list"]
-                editor_components: []
+    fields:
+      - { label: "Rubrik", name: "title", widget: "string", hint: "Visas som huvudrubrik och i arkivet." }
+      - { label: "Datum", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Taggar", name: "tags", widget: "list", default: ["Lokalt"], hint: "T.ex. Lokalt, Teknik, Reflektion" }
+      - label: "Text"
+        name: "body"
+        widget: "markdown"
+        buttons: ["bold", "italic", "link", "quote", "code", "bulleted-list", "numbered-list"]
+        editor_components: []
 
   - name: "om"
     label: "Om-sidan"
